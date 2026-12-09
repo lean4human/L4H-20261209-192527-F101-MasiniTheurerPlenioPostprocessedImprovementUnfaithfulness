@@ -24,6 +24,30 @@
           "value": "如果增益具有忠实性，正的最优增益就能检出所有能够产生相干性的信道。零增益例子表明，在有偏先验下，即使遍历所有允许的自由后处理，最优成功概率也可能仍等于仅按先验猜测的基准值。"
         }
       },
+      "review": {
+        "boundary_cases": "The endpoints of the prior interval and dimension one are included, as are constant phase vectors. The balanced prior is excluded.",
+        "correspondence": {
+          "conclusion": "For each parameter tuple there is a completely positive trace-preserving qubit-to-qubit map outside MIO with zero optimized improvement.",
+          "correspondence": "The Lean binders and conjunctions encode the witness proposition. The fixed upstream witness attains the inner norm and gives a nonempty singleton outer value set, so the supremum expresses the paper's maximum on that witness.",
+          "definitions": "Equations (2), (5), (10) and (14) fix dephasing, the MIO condition, phase conjugation and the optimized gain. The norm following equation (11) is the induced trace norm on the complex matrix space.",
+          "hypotheses": "The prior is in the closed unit interval and differs from one half. The MIO post-processing has positive finite output dimension and the phase vector is real of that dimension.",
+          "reviewer": "site-review-4MEHRMoFwN7i9nP7xfJvtcoCVRLZMAAxs0ocU_981WM",
+          "scope": "The qubit test channels suffice to refute general faithfulness. The arbitrary phase quantifier includes the source's distinct-component case. The computational subquestion remains separate.",
+          "source_statement": "The final paragraph of section IV on page 5 asks whether the pre-processed computation and biased nonfaithfulness results have analogues for post-processing. The frozen statement represents the faithfulness subquestion."
+        },
+        "dependencies": "The mathematical correspondence rests on the fixed paper, frozen README and Target, and the registered TrureTuring source. Elaborating the upstream citation against the frozen target is a problem repository CI step.",
+        "domains": "All maps act on finite complex matrix algebras. The witness maps two dimensions to two, and post-processing maps two dimensions to M.",
+        "evidence": {
+          "audit_sha256": "a31207f1a426d9d12864c302a090e84779ce5fa5c6ccc83542ca958b2d3ddd18",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ec5993df420c31a66fdc324ab907fc7f735e420caf0d2c341572e890797aecab"
+        },
+        "nonvacuity": "The upstream result supplies a channel, and mio_nonempty supplies a diagonal preparation post-processing in each positive output dimension.",
+        "preparer": "site-publication-3f7b063298ce8b3716d45ef38edc99381dfcc8a5",
+        "reviewer": "site-review-4MEHRMoFwN7i9nP7xfJvtcoCVRLZMAAxs0ocU_981WM",
+        "source_sha256": "d26ed2f00154fdfa1e299b60ac0caddb253ed77f3b932cf52964f35fd790e7b8",
+        "target_digest": "216c8caf5312fad693b999151f929def61bbe5a5c16c83d80036fcad624b30d5"
+      },
       "source": {
         "authors": [
           "Michele Masini",
@@ -36,7 +60,7 @@
         "revision": "3f7b063298ce8b3716d45ef38edc99381dfcc8a5",
         "sha256": "d26ed2f00154fdfa1e299b60ac0caddb253ed77f3b932cf52964f35fd790e7b8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "216c8caf5312fad693b999151f929def61bbe5a5c16c83d80036fcad624b30d5"
     }
   }

@@ -1,0 +1,125 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Michele Masini, Thomas Theurer and Martin B. Plenio, Coherence of operations and interferometry, Phys. Rev. A 103, 042426 (2021), arXiv:2102.04863v2. Section IV, p. 5, final paragraph beginning “Whilst we provided a method to compute the pre-processed improvements”, faithfulness subquestion. Section III B, p. 5, Eq. (14) defines the post-processed improvement.",
+      "id": "source-scope",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (l : ℝ), 0 ≤ l → l ≤ 1 → l ≠ 1 / 2 →\n    ∀ (m : ℕ), 1 ≤ m → ∀ (φ : Fin m → ℝ),\n      ∃ θ : MasiniMatrixMap (Fin 2) (Fin 2),\n        masiniIsChannel θ ∧ ¬ masiniIsMIO θ ∧ masiniPostprocessedImprovement l φ θ = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every prior $\\lambda\\in[0,1]$ with $\\lambda\\ne\\tfrac12$, every integer $M\\ge 1$, and every phase vector $\\boldsymbol\\phi\\in\\mathbb R^M$",
+      "id": "parameter-domain",
+      "lean_fragment": "∀ (l : ℝ), 0 ≤ l → l ≤ 1 → l ≠ 1 / 2 →\n    ∀ (m : ℕ), 1 ≤ m → ∀ (φ : Fin m → ℝ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All matrix maps are complex-linear. A quantum channel is completely positive and trace preserving.",
+      "id": "channel",
+      "lean_fragment": "abbrev MasiniMatrix (ι : Type) := Matrix ι ι ℂ\n\nabbrev MasiniMatrixMap (ι κ : Type) := MasiniMatrix ι →ₗ[ℂ] MasiniMatrix κ\n\n/-- The amplification of a matrix map by the identity on a finite-dimensional ancilla. -/\nnoncomputable def masiniAmplification {a b : ℕ}\n    (f : MasiniMatrixMap (Fin a) (Fin b)) (k : ℕ) :\n    MasiniMatrixMap (Fin a × Fin k) (Fin b × Fin k) :=\n  let matrix := LinearMap.toMatrix\n    (Module.Basis.tensorProduct (Matrix.stdBasis ℂ (Fin a) (Fin a))\n      (Matrix.stdBasis ℂ (Fin k) (Fin k)))\n    (Module.Basis.tensorProduct (Matrix.stdBasis ℂ (Fin b) (Fin b))\n      (Matrix.stdBasis ℂ (Fin k) (Fin k)))\n    (TensorProduct.map f (LinearMap.id : MasiniMatrixMap (Fin k) (Fin k)))\n  let reordered := Matrix.reindex\n    (Equiv.prodProdProdComm (Fin b) (Fin b) (Fin k) (Fin k))\n    (Equiv.prodProdProdComm (Fin a) (Fin a) (Fin k) (Fin k)) matrix\n  Matrix.toLin (Matrix.stdBasis ℂ (Fin a × Fin k) (Fin a × Fin k))\n    (Matrix.stdBasis ℂ (Fin b × Fin k) (Fin b × Fin k)) reordered\n\n/-- Complete positivity and trace preservation. -/\ndef masiniIsChannel {a b : ℕ} (f : MasiniMatrixMap (Fin a) (Fin b)) : Prop :=\n  (∀ k : ℕ, ∀ ⦃X : MasiniMatrix (Fin a × Fin k)⦄,\n    X.PosSemidef → (masiniAmplification f k X).PosSemidef) ∧\n  ∀ X, (f X).trace = X.trace",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In dimension $d$, $\\Delta_d$ deletes the off-diagonal entries in the chosen incoherent basis.",
+      "id": "dephasing",
+      "lean_fragment": "def masiniDephase {n : ℕ} : MasiniMatrixMap (Fin n) (Fin n) :=\n  (Matrix.diagonalLinearMap (Fin n) ℂ ℂ).comp (Matrix.diagLinearMap (Fin n) ℂ ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A channel $\\Psi$ from dimension $a$ to $b$ belongs to $\\operatorname{MIO}(a,b)$ if $\\Psi\\circ\\Delta_a=\\Delta_b\\circ\\Psi\\circ\\Delta_a$.",
+      "id": "mio",
+      "lean_fragment": "def masiniIsMIO {a b : ℕ} (ψ : MasiniMatrixMap (Fin a) (Fin b)) : Prop :=\n  masiniIsChannel ψ ∧ ∀ X, ψ (masiniDephase X) = masiniDephase (ψ (masiniDephase X))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The phase channel is $\\Lambda_{\\boldsymbol\\phi}(A)=UAU^\\dagger$ for $U=\\operatorname{diag}(e^{i\\phi_j})$.",
+      "id": "phase-channel",
+      "lean_fragment": "noncomputable def masiniPhaseUnitary {m : ℕ} (φ : Fin m → ℝ) : MasiniMatrix (Fin m) :=\n  Matrix.diagonal (fun i => Complex.exp ((φ i : ℂ) * Complex.I))\n\n/-- The phase channel of equation (10). -/\nnoncomputable def masiniPhaseChannel {m : ℕ} (φ : Fin m → ℝ) :\n    MasiniMatrixMap (Fin m) (Fin m) where\n  toFun X := masiniPhaseUnitary φ * X * (masiniPhaseUnitary φ).conjTranspose\n  map_add' X Y := by rw [Matrix.mul_add, Matrix.add_mul]\n  map_smul' r X := by rw [RingHom.id_apply, Matrix.mul_smul, Matrix.smul_mul]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The induced trace norm is $\\lVert F\\rVert_{1\\to 1}=\\sup_{\\lVert A\\rVert_1\\le 1}\\lVert F(A)\\rVert_1$, where $\\lVert A\\rVert_1=\\operatorname{tr}\\sqrt{A^\\dagger A}$ and the supremum runs over all complex input matrices.",
+      "id": "trace-norm",
+      "lean_fragment": "noncomputable def masiniTraceNorm {n : ℕ} (X : MasiniMatrix (Fin n)) : ℝ :=\n  RCLike.re (CFC.sqrt (X.conjTranspose * X)).trace\n\n/-- The induced trace norm on the full complex matrix space. -/\nnoncomputable def masiniInducedTraceNorm {a b : ℕ}\n    (f : MasiniMatrixMap (Fin a) (Fin b)) : ℝ :=\n  sSup {r : ℝ | ∃ X, masiniTraceNorm X ≤ 1 ∧ masiniTraceNorm (f X) = r}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $N$ is the post-processed improvement in equation (14),\n$$\nN_{\\lambda,\\boldsymbol\\phi}(\\Theta)=\n\\max_{\\Psi\\in\\operatorname{MIO}(2,M)}\n\\bigl\\lVert(\\lambda\\,\\mathrm{id}-(1-\\lambda)\\Lambda_{\\boldsymbol\\phi})\n\\circ\\Psi\\circ\\Theta\\circ\\Delta_2\\bigr\\rVert_{1\\to 1}\n-|\\lambda-(1-\\lambda)|.\n$$",
+      "id": "optimized-improvement",
+      "lean_fragment": "noncomputable def masiniPostprocessedImprovement {a b m : ℕ} (l : ℝ)\n    (φ : Fin m → ℝ) (θ : MasiniMatrixMap (Fin a) (Fin b)) : ℝ :=\n  sSup {r : ℝ | ∃ ψ : MasiniMatrixMap (Fin b) (Fin m), masiniIsMIO ψ ∧\n    masiniInducedTraceNorm ((((l : ℂ) • LinearMap.id -\n      ((1 - l : ℝ) : ℂ) • masiniPhaseChannel φ).comp ψ).comp (θ.comp masiniDephase)) = r} -\n    |l - (1 - l)|",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every prior $\\lambda\\in[0,1]$ with $\\lambda\\ne\\tfrac12$, every integer $M\\ge 1$, and every phase vector $\\boldsymbol\\phi\\in\\mathbb R^M$, does there exist a qubit-to-qubit quantum channel $\\Theta$ that can create coherence and satisfies $N_{\\lambda,\\boldsymbol\\phi}(\\Theta)=0$? Here $N$ is the post-processed improvement in equation (14),\n$$\nN_{\\lambda,\\boldsymbol\\phi}(\\Theta)=\n\\max_{\\Psi\\in\\operatorname{MIO}(2,M)}\n\\bigl\\lVert(\\lambda\\,\\mathrm{id}-(1-\\lambda)\\Lambda_{\\boldsymbol\\phi})\n\\circ\\Psi\\circ\\Theta\\circ\\Delta_2\\bigr\\rVert_{1\\to 1}\n-|\\lambda-(1-\\lambda)|.\n$$\nA coherence-creating channel lies outside $\\operatorname{MIO}(2,2)$. Such a zero would violate faithfulness, which requires the improvement to vanish exactly on maximally incoherent channels.",
+      "id": "existential-direction",
+      "lean_fragment": "∃ θ : MasiniMatrixMap (Fin 2) (Fin 2),\n        masiniIsChannel θ ∧ ¬ masiniIsMIO θ ∧ masiniPostprocessedImprovement l φ θ = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3f7b063298ce8b3716d45ef38edc99381dfcc8a5",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition asks for a coherence-creating qubit channel with zero optimized gain for each biased prior and each finite phase setting. It makes the faithfulness part of the concluding question precise using the authors' equation (14).",
+      "credit": "Michele Masini, Thomas Theurer and Martin B. Plenio defined the functional, proved the convex-measure property in Theorem 4 and established balanced-prior faithfulness in the stated distinct-phase-component setting in Theorem 5. They posed the analogy in section IV. The fixed TrureTuring declaration supplies the biased-prior witness.",
+      "motivation": "The game tests whether a channel's ability to create coherence improves phase discrimination beyond the baseline supplied by the prior. A coherence-creating channel with zero gain would show that the optimized post-processed gain can fail this test under biased priors.",
+      "statement": "For every prior $\\lambda\\in[0,1]$ with $\\lambda\\ne\\tfrac12$, every integer $M\\ge 1$, and every phase vector $\\boldsymbol\\phi\\in\\mathbb R^M$, does there exist a qubit-to-qubit quantum channel $\\Theta$ that can create coherence and satisfies $N_{\\lambda,\\boldsymbol\\phi}(\\Theta)=0$? Here $N$ is the post-processed improvement in equation (14),\n$$\nN_{\\lambda,\\boldsymbol\\phi}(\\Theta)=\n\\max_{\\Psi\\in\\operatorname{MIO}(2,M)}\n\\bigl\\lVert(\\lambda\\,\\mathrm{id}-(1-\\lambda)\\Lambda_{\\boldsymbol\\phi})\n\\circ\\Psi\\circ\\Theta\\circ\\Delta_2\\bigr\\rVert_{1\\to 1}\n-|\\lambda-(1-\\lambda)|.\n$$\nA coherence-creating channel lies outside $\\operatorname{MIO}(2,2)$. Such a zero would violate faithfulness, which requires the improvement to vanish exactly on maximally incoherent channels.",
+      "title": "Faithfulness of post-processed interferometric improvements with biased priors"
+    },
+    "zh": {
+      "contribution": "冻结命题把第 IV 节中的忠实性子问写成存在命题。对每个有偏先验、正输出维数和实相位向量，要求有一个能产生相干性的单量子比特信道，其按式 (14) 优化的增益恰为零。",
+      "credit": "Michele Masini、Thomas Theurer 与 Martin B. Plenio 定义了后处理增益，在定理 4 证明了凸度量性质，在定理 5 的不同相位分量条件下证明了平衡先验的忠实性，并在第 IV 节提出后处理类比问题。TrureTuring 的固定声明给出有偏先验下的形式化见证。",
+      "motivation": "后处理干涉增益衡量信道产生相干性的能力能否让相位判别优于只凭先验猜测的基准。能产生相干性而增益为零的信道表明这种最优增益在有偏先验下可以失去忠实性。",
+      "statement": "对每个满足 $\\lambda\\ne\\tfrac12$ 的先验概率 $\\lambda\\in[0,1]$、每个正整数 $M$ 和每个相位向量 $\\boldsymbol\\phi\\in\\mathbb R^M$，是否存在一个能够产生相干性的单量子比特到单量子比特的量子信道 $\\Theta$，使得 $N_{\\lambda,\\boldsymbol\\phi}(\\Theta)=0$？式 (14) 的后处理增益 $N$ 定义为\n$$\nN_{\\lambda,\\boldsymbol\\phi}(\\Theta)=\n\\max_{\\Psi\\in\\operatorname{MIO}(2,M)}\n\\bigl\\lVert(\\lambda\\,\\mathrm{id}-(1-\\lambda)\\Lambda_{\\boldsymbol\\phi})\n\\circ\\Psi\\circ\\Theta\\circ\\Delta_2\\bigr\\rVert_{1\\to 1}\n-|\\lambda-(1-\\lambda)|.\n$$\n能够产生相干性的信道属于 $\\operatorname{MIO}(2,2)$ 的补集。如果这样的信道具有零增益，就违反了忠实性，因为忠实性要求增益恰好在最大非相干信道上为零。",
+      "title": "有偏先验下后处理干涉增益的忠实性"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-192527-F101-MasiniTheurerPlenioPostprocessedImprovementUnfaithfulness",
+  "review_scope": {
+    "boundary_cases": "The endpoints of the prior interval and dimension one are included, as are constant phase vectors. The balanced prior is excluded.",
+    "correspondence": {
+      "conclusion": "For each parameter tuple there is a completely positive trace-preserving qubit-to-qubit map outside MIO with zero optimized improvement.",
+      "correspondence": "The Lean binders and conjunctions encode the witness proposition. The fixed upstream witness attains the inner norm and gives a nonempty singleton outer value set, so the supremum expresses the paper's maximum on that witness.",
+      "definitions": "Equations (2), (5), (10) and (14) fix dephasing, the MIO condition, phase conjugation and the optimized gain. The norm following equation (11) is the induced trace norm on the complex matrix space.",
+      "hypotheses": "The prior is in the closed unit interval and differs from one half. The MIO post-processing has positive finite output dimension and the phase vector is real of that dimension.",
+      "reviewer": "site-review-4MEHRMoFwN7i9nP7xfJvtcoCVRLZMAAxs0ocU_981WM",
+      "scope": "The qubit test channels suffice to refute general faithfulness. The arbitrary phase quantifier includes the source's distinct-component case. The computational subquestion remains separate.",
+      "source_statement": "The final paragraph of section IV on page 5 asks whether the pre-processed computation and biased nonfaithfulness results have analogues for post-processing. The frozen statement represents the faithfulness subquestion."
+    },
+    "dependencies": "The mathematical correspondence rests on the fixed paper, frozen README and Target, and the registered TrureTuring source. Elaborating the upstream citation against the frozen target is a problem repository CI step.",
+    "domains": "All maps act on finite complex matrix algebras. The witness maps two dimensions to two, and post-processing maps two dimensions to M.",
+    "nonvacuity": "The upstream result supplies a channel, and mio_nonempty supplies a diagonal preparation post-processing in each positive output dimension.",
+    "preparer": "site-publication-3f7b063298ce8b3716d45ef38edc99381dfcc8a5",
+    "reviewer": "site-review-4MEHRMoFwN7i9nP7xfJvtcoCVRLZMAAxs0ocU_981WM",
+    "source_sha256": "d26ed2f00154fdfa1e299b60ac0caddb253ed77f3b932cf52964f35fd790e7b8",
+    "target_digest": "216c8caf5312fad693b999151f929def61bbe5a5c16c83d80036fcad624b30d5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Michele Masini",
+      "Thomas Theurer",
+      "Martin B. Plenio"
+    ],
+    "locator": "arXiv:2102.04863v2, Section IV, p. 5, final paragraph beginning “Whilst we provided a method to compute the pre-processed improvements”, faithfulness subquestion. Section III B, p. 5, Eq. (14) defines the post-processed improvement.",
+    "path": "README.md",
+    "prior_credit": "Masini, Theurer and Plenio define the functional in Eq. (14), prove its convex-measure property in Theorem 4 and prove balanced-prior faithfulness in Theorem 5 in their nontrivial phase setting. Their conclusion asks for the post-processed analogue of biased-prior nonfaithfulness. The cited TrureTuring result gives a zero-improvement, coherence-creating qubit channel for each biased prior and every positive post-processing output dimension and phase vector.",
+    "revision": "3f7b063298ce8b3716d45ef38edc99381dfcc8a5",
+    "sha256": "d26ed2f00154fdfa1e299b60ac0caddb253ed77f3b932cf52964f35fd790e7b8"
+  },
+  "source_digest": "d26ed2f00154fdfa1e299b60ac0caddb253ed77f3b932cf52964f35fd790e7b8",
+  "sources": {
+    "README.md": {
+      "sha256": "d26ed2f00154fdfa1e299b60ac0caddb253ed77f3b932cf52964f35fd790e7b8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped ComplexOrder MatrixOrder\n\nabbrev MasiniMatrix (ι : Type) := Matrix ι ι ℂ\n\nabbrev MasiniMatrixMap (ι κ : Type) := MasiniMatrix ι →ₗ[ℂ] MasiniMatrix κ\n\n/-- The amplification of a matrix map by the identity on a finite-dimensional ancilla. -/\nnoncomputable def masiniAmplification {a b : ℕ}\n    (f : MasiniMatrixMap (Fin a) (Fin b)) (k : ℕ) :\n    MasiniMatrixMap (Fin a × Fin k) (Fin b × Fin k) :=\n  let matrix := LinearMap.toMatrix\n    (Module.Basis.tensorProduct (Matrix.stdBasis ℂ (Fin a) (Fin a))\n      (Matrix.stdBasis ℂ (Fin k) (Fin k)))\n    (Module.Basis.tensorProduct (Matrix.stdBasis ℂ (Fin b) (Fin b))\n      (Matrix.stdBasis ℂ (Fin k) (Fin k)))\n    (TensorProduct.map f (LinearMap.id : MasiniMatrixMap (Fin k) (Fin k)))\n  let reordered := Matrix.reindex\n    (Equiv.prodProdProdComm (Fin b) (Fin b) (Fin k) (Fin k))\n    (Equiv.prodProdProdComm (Fin a) (Fin a) (Fin k) (Fin k)) matrix\n  Matrix.toLin (Matrix.stdBasis ℂ (Fin a × Fin k) (Fin a × Fin k))\n    (Matrix.stdBasis ℂ (Fin b × Fin k) (Fin b × Fin k)) reordered\n\n/-- Complete positivity and trace preservation. -/\ndef masiniIsChannel {a b : ℕ} (f : MasiniMatrixMap (Fin a) (Fin b)) : Prop :=\n  (∀ k : ℕ, ∀ ⦃X : MasiniMatrix (Fin a × Fin k)⦄,\n    X.PosSemidef → (masiniAmplification f k X).PosSemidef) ∧\n  ∀ X, (f X).trace = X.trace\n\n/-- Dephasing in the coordinate basis, as in equation (2). -/\ndef masiniDephase {n : ℕ} : MasiniMatrixMap (Fin n) (Fin n) :=\n  (Matrix.diagonalLinearMap (Fin n) ℂ ℂ).comp (Matrix.diagLinearMap (Fin n) ℂ ℂ)\n\n/-- Maximally incoherent operations satisfy equation (5). -/\ndef masiniIsMIO {a b : ℕ} (ψ : MasiniMatrixMap (Fin a) (Fin b)) : Prop :=\n  masiniIsChannel ψ ∧ ∀ X, ψ (masiniDephase X) = masiniDephase (ψ (masiniDephase X))\n\nnoncomputable def masiniPhaseUnitary {m : ℕ} (φ : Fin m → ℝ) : MasiniMatrix (Fin m) :=\n  Matrix.diagonal (fun i => Complex.exp ((φ i : ℂ) * Complex.I))\n\n/-- The phase channel of equation (10). -/\nnoncomputable def masiniPhaseChannel {m : ℕ} (φ : Fin m → ℝ) :\n    MasiniMatrixMap (Fin m) (Fin m) where\n  toFun X := masiniPhaseUnitary φ * X * (masiniPhaseUnitary φ).conjTranspose\n  map_add' X Y := by rw [Matrix.mul_add, Matrix.add_mul]\n  map_smul' r X := by rw [RingHom.id_apply, Matrix.mul_smul, Matrix.smul_mul]\n\nnoncomputable def masiniTraceNorm {n : ℕ} (X : MasiniMatrix (Fin n)) : ℝ :=\n  RCLike.re (CFC.sqrt (X.conjTranspose * X)).trace\n\n/-- The induced trace norm on the full complex matrix space. -/\nnoncomputable def masiniInducedTraceNorm {a b : ℕ}\n    (f : MasiniMatrixMap (Fin a) (Fin b)) : ℝ :=\n  sSup {r : ℝ | ∃ X, masiniTraceNorm X ≤ 1 ∧ masiniTraceNorm (f X) = r}\n\n/-- The post-processed improvement of equation (14). -/\nnoncomputable def masiniPostprocessedImprovement {a b m : ℕ} (l : ℝ)\n    (φ : Fin m → ℝ) (θ : MasiniMatrixMap (Fin a) (Fin b)) : ℝ :=\n  sSup {r : ℝ | ∃ ψ : MasiniMatrixMap (Fin b) (Fin m), masiniIsMIO ψ ∧\n    masiniInducedTraceNorm ((((l : ℂ) • LinearMap.id -\n      ((1 - l : ℝ) : ℂ) • masiniPhaseChannel φ).comp ψ).comp (θ.comp masiniDephase)) = r} -\n    |l - (1 - l)|\n\n/-- For every biased prior and phase vector, a non-MIO qubit channel has zero improvement. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (l : ℝ), 0 ≤ l → l ≤ 1 → l ≠ 1 / 2 →\n    ∀ (m : ℕ), 1 ≤ m → ∀ (φ : Fin m → ℝ),\n      ∃ θ : MasiniMatrixMap (Fin 2) (Fin 2),\n        masiniIsChannel θ ∧ ¬ masiniIsMIO θ ∧ masiniPostprocessedImprovement l φ θ = 0\n",
+    "state": "preparing",
+    "target_digest": "216c8caf5312fad693b999151f929def61bbe5a5c16c83d80036fcad624b30d5"
+  },
+  "target_id": "proposition"
+}
