@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Section II B assumes a pair of distinct phase components. Quantifying all real phase vectors covers that setting and adds well-defined cases such as dimension one.",
+      "clause": "source-scope",
+      "conclusion": "A nonfree qubit channel with zero improvement suffices to falsify faithfulness in the general channel class for the specified parameters.",
+      "definitions": "The selected source question uses the coherence-creation free class and the post-processed functional introduced in equation (14).",
+      "dependencies": "The correspondence uses the definition of faithfulness in section II A, the functional in section III B and the exact question in section IV.",
+      "hypotheses": "This clause concerns the creation setting and biased priors. The source discusses balanced-prior faithfulness separately in Theorem 5.",
+      "nonvacuity": "The objective is to produce a channel for each parameter tuple. The fixed declaration supplies a channel witness and an admissible free post-processing.",
+      "quantifiers": "The section IV question asks about a family of improvements. The target quantifies the biased prior, compatible output dimension and phase vector before asking for a channel.",
+      "scope_and_credit": "Masini, Theurer and Plenio posed the analogy question. The qubit witness formulation is recorded by TrureTuring in issue #22607.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoints zero and one and dimension one are included. Equal phases are included, and the balanced prior is outside the target.",
+      "clause": "parameter-domain",
+      "conclusion": "The universal parameters precede the existential channel and the optimization over dimension-compatible MIO maps remains inside the channel's objective.",
+      "definitions": "The paper writes mu for the other prior, with mu equal to one minus lambda. A real function on Fin M specifies exactly an ordered real phase vector.",
+      "dependencies": "The paper's prior convention appears in section III A and its dimension convention follows equation (11). The fixed theorem takes the parameters in the same order.",
+      "hypotheses": "The Lean inequalities encode the closed interval and positive output dimension. The omitted value one half is exactly the balanced prior.",
+      "nonvacuity": "For every positive M at least one dimension-compatible MIO post-processing exists. The unbiased exclusion is compatible with the fixed witness.",
+      "quantifiers": "For every real prior lambda, every natural M satisfying the lower bound, and every real phase function on Fin M, the statement makes a separate existence claim.",
+      "scope_and_credit": "The source asks about biased-prior nonfaithfulness. The formal representation states a sufficient qubit witness for each allowed parameter tuple.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The coordinate form covers the dimensions used by the objective, including post-processing from dimension two to dimension one.",
+      "clause": "channel",
+      "conclusion": "The channel conjunct establishes admissibility independently of the channel's violation of the MIO condition and its zero objective.",
+      "definitions": "The target uses complex-linear maps on full matrix algebras. The amplification applies the map tensored with an identity, reindexed to paired coordinates.",
+      "dependencies": "Section II A uses channels acting on quantum states and Appendix A identifies complete positivity and trace preservation in the matrix representation.",
+      "hypotheses": "Both complete positivity and trace preservation constrain the witness, and the same channel predicate constrains each allowed post-processing.",
+      "nonvacuity": "The upstream prepared_channel and mio_nonempty declarations supply channels at the two places where admissibility is required.",
+      "quantifiers": "The amplification quantifies every finite ancillary dimension and every positive semidefinite input. Trace preservation quantifies all base-space inputs.",
+      "scope_and_credit": "This is the standard channel domain taken in the authors' resource theory and used by the fixed TrureTuring theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In dimension one dephasing is the identity, which retains the correct meaning of the output condition in that case.",
+      "clause": "dephasing",
+      "conclusion": "The improvement starts with input dephasing in dimension two, and the MIO condition also uses dephasing at the map's output dimension.",
+      "definitions": "Taking the diagonal then forming the corresponding diagonal matrix keeps exactly the entries identified in the paper's sum of coordinate projectors.",
+      "dependencies": "Equation (2) defines dephasing and equations (5) and (14) use it. The fixed declaration uses the same diagonal extraction and insertion.",
+      "hypotheses": "The coordinate basis models the fixed incoherent basis selected separately for each finite-dimensional space in section II A.",
+      "nonvacuity": "Coordinate projectors are fixed by dephasing. They give admissible incoherent inputs and span the complex subspace of diagonal inputs.",
+      "quantifiers": "The operation is defined on every input matrix in each finite dimension used for an input or output in the statement.",
+      "scope_and_credit": "The dephasing operation is the authors' equation (2), expressed in the target using matrix coordinates.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For M equal to one, the output diagonal restriction holds for all channel outputs, and trace preservation still constrains admissibility.",
+      "clause": "mio",
+      "conclusion": "The witness fails the qubit-to-qubit MIO test and the optimization admits exactly the dimension-compatible MIO maps from two to M.",
+      "definitions": "A MIO channel maps diagonal input states into diagonal output states. Complex linearity extends the equality from coordinate projectors to all dephased matrices.",
+      "dependencies": "Equation (5) gives the identity, and equation (14) uses that free class in the optimization. The upstream IsMIO has the parallel conjuncts.",
+      "hypotheses": "The channel condition is part of MIO. The input and output dephasing maps have dimensions a and b, respectively.",
+      "nonvacuity": "A trace-and-prepare map to a diagonal density matrix shows that there is a free map for each allowed output dimension.",
+      "quantifiers": "The dephasing equality is pointwise in every complex input matrix. The post-processing optimization ranges over every channel satisfying it.",
+      "scope_and_credit": "The authors use MIO as the free class for creation of coherence. The fixed theorem assigns the same class to both the witness test and post-processing.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A constant phase vector yields the identity conjugation. The target also covers the distinct-component hypothesis in the paper.",
+      "clause": "phase-channel",
+      "conclusion": "The map enters the weighted phase difference after post-processing, with the same sign and prior factor as in equation (14).",
+      "definitions": "Diagonal conjugation multiplies entry j,k by the factor exp(i(phi_j minus phi_k)), which is the entrywise phase map in equation (10).",
+      "dependencies": "Equation (10) gives the phase map. The fixed declaration uses diagonal exponentials and matrix conjugation for the same action.",
+      "hypotheses": "Real components make the diagonal entries unit modulus. The target permits every real phase vector of the required dimension.",
+      "nonvacuity": "The diagonal unitary is defined for every positive M and every real phase vector, including the single-coordinate case.",
+      "quantifiers": "The phase vector supplies one real number for each coordinate j in the post-processing output. The conjugation acts on every output matrix.",
+      "scope_and_credit": "The source supplies this phase operation. TrureTuring proves the biased witness property for arbitrary real phase vectors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero matrix belongs to the input unit ball. A coordinate projector attains the value for the upstream witness's trace-preparation composite.",
+      "clause": "trace-norm",
+      "conclusion": "The resulting induced norm is the real operation norm placed inside the outer MIO optimization in equation (14).",
+      "definitions": "The matrix norm is the sum of singular values, equivalently the real trace of the positive square root of the conjugate-transpose product.",
+      "dependencies": "The paper names the induced trace norm after equation (11). The fixed inducedTraceNorm definition uses the same domain, and norm_prepare covers attainment.",
+      "hypotheses": "The square root acts on a positive semidefinite product. The unit-ball condition uses the matrix trace norm on the complete complex space.",
+      "nonvacuity": "The unit ball is nonempty, and the fixed norm_prepare lemma establishes an upper bound and an attained value for the witness composite.",
+      "quantifiers": "The inner supremum ranges over all complex matrices of the input size with trace norm at most one, including non-Hermitian matrices.",
+      "scope_and_credit": "The source specifies the norm convention. The frozen target and fixed TrureTuring theorem use the full complex input unit ball.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the witness the outer feasible value set is a nonempty singleton. Its maximum and Lean's real supremum agree even for endpoint priors and M equal to one.",
+      "clause": "optimized-improvement",
+      "conclusion": "The baseline absolute prior difference is subtracted after optimization, so a maximum equal to that baseline gives exactly zero improvement.",
+      "definitions": "The composite applies input dephasing, the tested channel, the free post-processing and the weighted phase difference in that order.",
+      "dependencies": "This is equation (14). The upstream postprocessed_norm, mio_nonempty and improvement_zero clauses justify comparison with its maximum on the witness.",
+      "hypotheses": "The two priors are nonnegative and sum to one, and the dimensions match through dephasing, channel, post-processing and phase conjugation.",
+      "nonvacuity": "The registered upstream argument supplies a legal post-processing and the same value for every legal post-processing, yielding the attained maximum.",
+      "quantifiers": "For a fixed prior, phase vector and tested channel, the value is optimized over every MIO post-processing with the specified output dimension.",
+      "scope_and_credit": "Equation (14) is due to Masini, Theurer and Plenio. The zero optimized value on the biased-prior witness is the TrureTuring result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The fixed theorem covers dimension one, equal phases and endpoint priors. Balanced-prior faithfulness remains a separate theorem with its own phase premise.",
+      "clause": "existential-direction",
+      "conclusion": "A witness violates the implication from zero improvement to being free. The frozen proposition is the existence statement and is proved by wishpool_solution.",
+      "definitions": "The three conjuncts express a quantum channel, the complement of the free class within channels, and equality of the optimized improvement with zero.",
+      "dependencies": "Section II A defines faithfulness and the section IV question asks for the biased post-processed analogue. The fixed result theorem concludes the same witness statement.",
+      "hypotheses": "The preceding binders include both endpoints of the prior interval, exclude one half and require the post-processing dimension to be positive.",
+      "nonvacuity": "The fixed result gives an actual channel for every permitted tuple and proves all three conjuncts for that same channel.",
+      "quantifiers": "Each admissible parameter tuple has an existentially quantified qubit-to-qubit channel. The tested channel precedes the optimization over post-processing.",
+      "scope_and_credit": "The source authors own the question and the balanced-prior theorem. TrureTuring owns the documented formal answer to the biased faithfulness part.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ec5993df420c31a66fdc324ab907fc7f735e420caf0d2c341572e890797aecab",
+  "repository": "lean4human/L4H-20261209-192527-F101-MasiniTheurerPlenioPostprocessedImprovementUnfaithfulness",
+  "reviewer_operation": "site-review-4MEHRMoFwN7i9nP7xfJvtcoCVRLZMAAxs0ocU_981WM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original phrasing about analogous results contains an evaluation question and a biased-prior faithfulness question. The frozen target fixes the second as an existential witness to failure of the zero-improvement implication for each biased prior and compatible phase setting. Its free class, phase operation, norm, optimization and baseline preserve the corresponding definitions. Equivalence of the optimized values on the witness follows from the registered attainment and nonemptiness evidence. The scope includes the source's distinct-component phase premise and the credited formal result supplies the stated witness.",
+  "source_digest": "d26ed2f00154fdfa1e299b60ac0caddb253ed77f3b932cf52964f35fd790e7b8",
+  "target_id": "proposition"
+}
