@@ -9,5 +9,35 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-192527-F101-MasiniTheurerPlenioPostprocessedImprovementUnfaithfulness",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every prior $\\lambda\\in[0,1]$ with $\\lambda\\ne\\tfrac12$, every integer $M\\ge 1$, and every phase vector $\\boldsymbol\\phi\\in\\mathbb R^M$, does there exist a qubit-to-qubit quantum channel $\\Theta$ that can create coherence and satisfies $N_{\\lambda,\\boldsymbol\\phi}(\\Theta)=0$? Here $N$ is the post-processed improvement in equation (14),\n$$\nN_{\\lambda,\\boldsymbol\\phi}(\\Theta)=\n\\max_{\\Psi\\in\\operatorname{MIO}(2,M)}\n\\bigl\\lVert(\\lambda\\,\\mathrm{id}-(1-\\lambda)\\Lambda_{\\boldsymbol\\phi})\n\\circ\\Psi\\circ\\Theta\\circ\\Delta_2\\bigr\\rVert_{1\\to 1}\n-|\\lambda-(1-\\lambda)|.\n$$\nA coherence-creating channel lies outside $\\operatorname{MIO}(2,2)$. Such a zero would violate faithfulness, which requires the improvement to vanish exactly on maximally incoherent channels.",
+          "title": "Faithfulness of post-processed interferometric improvements with biased priors",
+          "value": "Faithfulness would let a positive optimal gain detect every channel that creates coherence. A zero-gain example would show that, with biased priors, even all allowed free post-processings can leave the optimal success probability at the prior-only baseline."
+        },
+        "zh": {
+          "statement": "对每个满足 $\\lambda\\ne\\tfrac12$ 的先验概率 $\\lambda\\in[0,1]$、每个正整数 $M$ 和每个相位向量 $\\boldsymbol\\phi\\in\\mathbb R^M$，是否存在一个能够产生相干性的单量子比特到单量子比特的量子信道 $\\Theta$，使得 $N_{\\lambda,\\boldsymbol\\phi}(\\Theta)=0$？式 (14) 的后处理增益 $N$ 定义为\n$$\nN_{\\lambda,\\boldsymbol\\phi}(\\Theta)=\n\\max_{\\Psi\\in\\operatorname{MIO}(2,M)}\n\\bigl\\lVert(\\lambda\\,\\mathrm{id}-(1-\\lambda)\\Lambda_{\\boldsymbol\\phi})\n\\circ\\Psi\\circ\\Theta\\circ\\Delta_2\\bigr\\rVert_{1\\to 1}\n-|\\lambda-(1-\\lambda)|.\n$$\n能够产生相干性的信道属于 $\\operatorname{MIO}(2,2)$ 的补集。如果这样的信道具有零增益，就违反了忠实性，因为忠实性要求增益恰好在最大非相干信道上为零。",
+          "title": "有偏先验下后处理干涉增益的忠实性",
+          "value": "如果增益具有忠实性，正的最优增益就能检出所有能够产生相干性的信道。零增益例子表明，在有偏先验下，即使遍历所有允许的自由后处理，最优成功概率也可能仍等于仅按先验猜测的基准值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Michele Masini",
+          "Thomas Theurer",
+          "Martin B. Plenio"
+        ],
+        "locator": "arXiv:2102.04863v2, Section IV, p. 5, final paragraph beginning “Whilst we provided a method to compute the pre-processed improvements”, faithfulness subquestion. Section III B, p. 5, Eq. (14) defines the post-processed improvement.",
+        "path": "README.md",
+        "prior_credit": "Masini, Theurer and Plenio define the functional in Eq. (14), prove its convex-measure property in Theorem 4 and prove balanced-prior faithfulness in Theorem 5 in their nontrivial phase setting. Their conclusion asks for the post-processed analogue of biased-prior nonfaithfulness. The cited TrureTuring result gives a zero-improvement, coherence-creating qubit channel for each biased prior and every positive post-processing output dimension and phase vector.",
+        "revision": "3f7b063298ce8b3716d45ef38edc99381dfcc8a5",
+        "sha256": "d26ed2f00154fdfa1e299b60ac0caddb253ed77f3b932cf52964f35fd790e7b8"
+      },
+      "state": "preparing",
+      "target_digest": "216c8caf5312fad693b999151f929def61bbe5a5c16c83d80036fcad624b30d5"
+    }
+  }
 }
